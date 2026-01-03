@@ -8,6 +8,7 @@ import { DatabaseStack } from '../lib/database-stack';
 import { ApiStack } from '../lib/api-stack';
 import { RealtimeStack } from '../lib/realtime-stack';
 import { WorkersStack } from '../lib/workers-stack';
+import { LandingPageStack } from '../lib/landing-page-stack';
 
 const app = new cdk.App();
 
@@ -88,6 +89,12 @@ const workersStack = new WorkersStack(app, `${projectName}-workers-${stage}`, {
   processedBucket: storageStack.processedBucket,
 });
 
+// Landing Page Stack - CloudFront + S3
+const landingPageStack = new LandingPageStack(app, `${projectName}-landing-${stage}`, {
+  env,
+  description: 'Landing page hosted on CloudFront + S3',
+});
+
 // Apply tags to all stacks
 [
   securityStack,
@@ -97,6 +104,7 @@ const workersStack = new WorkersStack(app, `${projectName}-workers-${stage}`, {
   apiStack,
   realtimeStack,
   workersStack,
+  landingPageStack,
 ].forEach((stack) => {
   Object.entries(tags).forEach(([key, value]) => {
     cdk.Tags.of(stack).add(key, value);

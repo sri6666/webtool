@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice & Document AI (STT, OCR, TTS) – Fast, Accurate AI Processing</title>
+    <meta name="description" content="Unified Speech-to-Text, OCR, and Text-to-Speech API. Quality-first, AWS-native. Simple USD pricing with metered overages. Get started in minutes.">
+    <meta property="og:title" content="Voice & Document AI - STT, OCR, TTS Platform">
+    <meta property="og:description" content="Fast, accurate, privacy-friendly AI processing without running AI infra. Speech-to-Text, OCR, and TTS in one unified API.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/images/og-image.jpg">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#4F46E5"/>
+                        <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">Voice & Document AI</span>
+                </div>
+                <nav class="nav desktop-nav">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="https://docs.voicedocai.com">Docs</a>
+                    <a href="https://blog.voicedocai.com">Blog</a>
+                    <a href="#" class="nav-link-secondary">Sign in</a>
+                </nav>
+                <button class="btn btn-primary mobile-hidden" onclick="trackEvent('cta_get_started_click', 'header')">Get API Key</button>
+                <button class="mobile-menu-btn mobile-only" onclick="toggleMobileMenu()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://docs.voicedocai.com">Docs</a>
+        <a href="https://blog.voicedocai.com">Blog</a>
+        <a href="#" class="mobile-menu-secondary">Sign in</a>
+        <button class="btn btn-primary full-width" onclick="trackEvent('cta_get_started_click', 'mobile-menu')">Get API Key</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Voice & Document AI for Builders</h1>
+                <p class="hero-subtitle">STT, OCR, and TTS in minutes. Quality-first, AWS-native. USD pricing with metered overages.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg" onclick="trackEvent('cta_get_started_click', 'hero')">Get started</button>
+                    <button class="btn btn-secondary btn-lg" onclick="trackEvent('view_api_click', 'hero')">View API</button>
+                </div>
+                <div class="social-proof">
+                    <div class="rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-text">1,200+ developers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Example -->
+            <div class="code-demo">
+                <div class="code-tabs">
+                    <button class="code-tab active" onclick="switchCodeTab('js')">JavaScript</button>
+                    <button class="code-tab" onclick="switchCodeTab('python')">Python</button>
+                    <button class="code-tab" onclick="switchCodeTab('curl')">cURL</button>
+                </div>
+                <pre class="code-block" id="code-js"><code>import { VoiceDocAIClient } from '@voice-doc-ai/sdk';
+
+const client = new VoiceDocAIClient({
+  apiKey: 'your-api-key'
+});
+
+// Transcribe audio
+const job = await client.createJob('stt', {
+  language: 'en-US'
+}, audioFileId);
+
+// Get results
+const result = await client.getJob(job.id);
+console.log(result.transcript);</code></pre>
+                <pre class="code-block hidden" id="code-python"><code>from voice_doc_ai import VoiceDocAIClient
+
+client = VoiceDocAIClient(api_key="your-api-key")
+
+# Transcribe audio
+job = client.create_job("stt", {
+    "language": "en-US"
+}, input_file_id=audio_file_id)
+
+# Get results
+result = client.get_job(job["id"])
+print(result["transcript"])</code></pre>
+                <pre class="code-block hidden" id="code-curl"><code>curl -X POST https://api.voicedocai.com/v1/jobs \
+  -H "X-Api-Key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "stt",
+    "params": {"language": "en-US"},
+    "inputFileId": "file-id"
+  }'</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="trusted-by">
+        <div class="container">
+            <p class="trusted-by-label">Trusted by developers at</p>
+            <div class="trusted-logos">
+                <div class="trusted-logo">Company A</div>
+                <div class="trusted-logo">Company B</div>
+                <div class="trusted-logo">Company C</div>
+                <div class="trusted-logo">Company D</div>
+                <div class="trusted-logo">Company E</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload or Stream</h3>
+                    <p>Upload audio, images, or PDFs via REST API or stream audio in realtime via WebSocket</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Process</h3>
+                    <p>Our AWS-native AI services transcribe, extract text, or synthesize speech with industry-leading accuracy</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Download or Webhook</h3>
+                    <p>Get results via API polling, webhook notifications, or presigned download URLs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Why Choose Us -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why choose us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Low-latency STT</h3>
+                    <p>Streaming partial results with p50 latency ≤800ms. Batch transcription for files up to 60 minutes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Accurate OCR tables</h3>
+                    <p>Extract tables from PDFs and images with F1 ≥0.85. Auto-export to CSV and Excel formats.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Simple pricing</h3>
+                    <p>Transparent monthly bundles in USD. Metered overages with no surprise bills. Cancel anytime.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy-first</h3>
+                    <p>TLS 1.2+, KMS encryption at-rest, 30-day auto-delete. Your data, your control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing (USD)</h2>
+            <p class="section-subtitle">Includes usage. Overages enabled.</p>
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">
+                        <span class="price">$19</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>STT:</strong> 200 minutes</li>
+                        <li><strong>OCR (Tables):</strong> 100 pages</li>
+                        <li><strong>TTS:</strong> 200k characters</li>
+                        <li><strong>Summaries:</strong> 20 jobs</li>
+                    </ul>
+                    <button class="btn btn-outline full-width" onclick="trackEvent('pricing_card_click', 'starter')">Get started</button>
+                    <p class="plan-note">Overages: STT $0.10/min, OCR $0.10/page, TTS $35/1M chars</p>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Popular</div>
+                    <h3 class="plan-name">Pro</h3>
+                    <div class="plan-price">
+                        <span class="price">$59</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>STT:</strong> 600 minutes</li>
+                        <li><strong>OCR (Tables):</strong> 300 pages</li>
+                        <li><strong>TTS:</strong> 600k characters</li>
+                        <li><strong>Summaries:</strong> 100 jobs</li>
+                    </ul>
+                    <button class="btn btn-primary full-width" onclick="trackEvent('pricing_card_click', 'pro')">Get started</button>
+                    <p class="plan-note">Same overage rates</p>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Business</h3>
+                    <div class="plan-price">
+                        <span class="price">$199</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>STT:</strong> 1,800 minutes</li>
+                        <li><strong>OCR (Tables):</strong> 1,000 pages</li>
+                        <li><strong>TTS:</strong> 2M characters</li>
+                        <li><strong>Summaries:</strong> 300 jobs</li>
+                    </ul>
+                    <button class="btn btn-outline full-width" onclick="trackEvent('pricing_card_click', 'business')">Get started</button>
+                    <p class="plan-note">OCR Forms+Tables: 200 pages included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What developers say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Got to production in a weekend. The API is clean, docs are excellent, and support is responsive."</p>
+                    <p class="testimonial-author">— M. Patel, Founder</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"OCR tables just worked. No fiddling with settings, no manual cleanup. Saved us months of dev time."</p>
+                    <p class="testimonial-author">— L. Gomez, CTO</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Best STT latency we've tested. Customers love the realtime transcription in our app."</p>
+                    <p class="testimonial-author">— K. Chen, Engineering Lead</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">FAQ</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'what-included')">
+                        What's included in each plan?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-what-included">
+                        <p>Each plan includes a monthly bundle of STT minutes, OCR pages, TTS characters, and summary jobs. You can exceed the bundle limits—overages are billed at the rates shown. Usage resets monthly.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'overage-billing')">
+                        How are overages billed?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-overage-billing">
+                        <p>Overages are billed at the end of each month. For example, if you use 250 STT minutes on the Starter plan (200 included), you'll be charged $0.10 × 50 = $5 extra. You'll receive email alerts at 80% and 100% of your bundle.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'cancel-anytime')">
+                        Can I cancel anytime?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-cancel-anytime">
+                        <p>Yes. You can cancel your subscription anytime. You'll retain access until the end of your current billing period. No refunds for partial months.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'data-retention')">
+                        What's your data retention policy?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-data-retention">
+                        <p>Files are auto-deleted after 30 days by default. You can optionally configure 7, 30, or 90-day retention. All data is encrypted at-rest with KMS and in-transit with TLS 1.2+.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'supported-languages')">
+                        What languages do you support?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-supported-languages">
+                        <p>STT supports 100+ languages via Amazon Transcribe. TTS supports English plus 10+ languages including Spanish, French, German, Hindi, and more via Amazon Polly. OCR works with any language that uses Latin, Cyrillic, or Asian scripts.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this, 'sla')">
+                        Do you offer an SLA?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-sla">
+                        <p>Yes. We target 99.5% monthly availability. Business plans include SLA credits for downtime exceeding this threshold. See our Service Level Agreement for details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to get started?</h2>
+            <p class="cta-subtitle">Join 1,200+ developers building with Voice & Document AI</p>
+            <button class="btn btn-primary btn-lg" onclick="trackEvent('cta_get_started_click', 'final')">Get your API key</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="/docs">API Docs</a>
+                    <a href="/status">Status</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/about">About</a>
+                    <a href="/blog">Blog</a>
+                    <a href="/careers">Careers</a>
+                    <a href="/contact">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Service</a>
+                    <a href="/security">Security</a>
+                    <a href="/compliance">Compliance</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="https://twitter.com/voicedocai">Twitter</a>
+                    <a href="https://github.com/sri6666/webtool">GitHub</a>
+                    <a href="https://discord.gg/voicedocai">Discord</a>
+                    <a href="mailto:support@voicedocai.com">Email</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Voice & Document AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
