@@ -1,0 +1,33 @@
+{
+  "name": "voice-document-ai",
+  "version": "1.0.0",
+  "description": "Voice & Document AI - Unified TTS, STT, and OCR Platform",
+  "private": true,
+  "workspaces": [
+    "infra",
+    "services/*",
+    "services/workers/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules",
+    "cdk": "npm run cdk --workspace=infra",
+    "deploy": "npm run deploy --workspace=infra",
+    "synth": "npm run synth --workspace=infra"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

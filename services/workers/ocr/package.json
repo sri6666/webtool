@@ -1,0 +1,9 @@
+{
+  "name": "@voice-doc-ai/workers-ocr",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 -m pip install -r requirements.txt -t dist/ && cp -r src/* dist/",
+    "test": "pytest"
+  }
+}

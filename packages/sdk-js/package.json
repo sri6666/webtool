@@ -1,0 +1,30 @@
+{
+  "name": "@voice-doc-ai/sdk",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript SDK for Voice & Document AI",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.3.3"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "speech-to-text",
+    "text-to-speech",
+    "ocr",
+    "ai",
+    "transcription"
+  ]
+}
