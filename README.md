@@ -85,7 +85,8 @@ voice-doc-ai/
 │   │   ├── database-stack.ts       # Aurora PostgreSQL + DynamoDB
 │   │   ├── api-stack.ts            # API Gateway + Lambda handlers
 │   │   ├── realtime-stack.ts       # ECS Fargate WebSocket gateway
-│   │   └── workers-stack.ts        # Step Functions OCR pipeline
+│   │   ├── workers-stack.ts        # Step Functions OCR pipeline
+│   │   └── landing-page-stack.ts   # Landing page CloudFront + S3
 │   └── package.json
 │
 ├── services/
@@ -134,6 +135,15 @@ voice-doc-ai/
 │       │   ├── types.ts            # TypeScript types
 │       │   └── utils/              # DynamoDB, S3 helpers
 │       └── package.json
+│
+├── landing-page/                   # Marketing landing page
+│   ├── index.html                  # Main landing page
+│   ├── css/
+│   │   └── styles.css              # Responsive styling
+│   ├── js/
+│   │   └── main.js                 # Analytics & interactivity
+│   └── images/
+│       └── favicon.svg
 │
 ├── .github/workflows/
 │   ├── ci.yml                      # Lint, test, build
